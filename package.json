@@ -2,36 +2,54 @@
     "name": "@mirei/leaflet-semicircle-ts",
     "version": "1.0.6",
     "description": "Typescript port of the semicircle extension for Leaflet library. Originally written by @jieter.",
-    "main": "dist/index.ts",
+    "source": "src/index.ts",
+    "main": "dist/index.js",
     "module": "dist/index.esm.js",
     "types": "dist/index.d.ts",
     "umd:main": "dist/index.umd.js",
     "private": false,
     "files": [
-        "dist"
-    ],
+		"dist"
+	],
     "scripts": {
         "build:watch": "microbundle watch",
-        "build": "microbundle",
-        "test": "echo \"Error: no test specified\" && exit 1"
-    },
+		"build": "microbundle",
+		"test": "echo \"Error: no test specified\" && exit 1"
+	},
     "repository": {
-        "type": "git",
-        "url": "git+https://github.com/merophise/leaflet-semicircle-ts.git"
-    },
+		"type": "git",
+		"url": "git+https://github.com/merophise/leaflet-semicircle-ts.git"
+	},
     "keywords": [
-        "leaflet",
-        "semicircle",
-        "typescript"
-    ],
-    "author": "merophise",
+		"leaflet",
+		"semicircle",
+		"typescript"
+	],
+     "author": {
+        "name": "Phrolova"
+    },
     "license": "MIT",
+	"release": {
+        "plugins": [
+            "@semantic-release/commit-analyzer",
+            "@semantic-release/release-notes-generator",
+            "@semantic-release/npm",
+            "@semantic-release/git",
+            "@semantic-release/github"
+        ],
+        "branches": [
+            "master"
+        ]
+    },
     "peerDependencies": {
-        "leaflet": "^1.7.1"
-    },
+		"leaflet": "^1.7.1"
+	},
     "devDependencies": {
-        "@types/leaflet": "^1.7.10",
-        "microbundle": "^0.15.0"
-    },
+		"@semantic-release/changelog": "^6.0.3",
+        "@semantic-release/git": "^10.0.1",
+		"@types/leaflet": "^1.7.10",
+		"microbundle": "^0.15.0",
+		"semantic-release": "^25.0.2"
+	},
     "dependencies": {}
 }
