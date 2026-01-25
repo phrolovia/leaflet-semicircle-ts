@@ -1,54 +1,46 @@
-name: leaflet-semicircle-ts Build and Publish
+name: Release
 
 on:
-  release:
-    types: [created]
-    tags:
-      - 'v1.*'
+  push:
+    branches: [ master ]
+
+permissions:
+  id-token: write
+  contents: write
 
 jobs:
-  build:
+  release:
+    name: Release
     runs-on: ubuntu-latest
+
     steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v1
+      - name: Checkout
+        uses: actions/checkout@v4
         with:
-          node-version: 12
-      - name: Cache npm dependencies
-        uses: actions/cache@v1.2.0
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
         with:
-          path: node_modules
-          key: ${{ runner.OS }}-npm-cache-${{ hashFiles('**/package-lock.json') }}
-          restore-keys: |
-            ${{ runner.OS }}-npm-cache-
+          node-version: 24
+
+      - name: Update npm
+        run: npm i -g npm@latest
+
       - name: Install dependencies
         run: npm ci
-      - name: Create production build
-        run: npm run build
-      # - run: npm test
-      - name: Upload artifact (dist folder)
-        uses: actions/upload-artifact@v1
-        with:
-          name: dist
-          path: dist
 
-  publish-npm:
-    needs: build
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v2
-      - uses: actions/setup-node@v1
-        with:
-          node-version: 12
-          registry-url: https://registry.npmjs.org/
-      - uses: actions/download-artifact@v2
-        with:
-          name: dist
-          path: dist
-      - name: List files
-        run: ls -R
-        working-directory: dist
-      - name: Publish to NPM
-        run: npm publish --access public
+      - name: Install semantic-release plugins
+        run: npm install --save-dev @semantic-release/changelog @semantic-release/git --legacy-peer-deps
+
+      - name: Build
+        run: npm run build
+
+      - name: Release
         env:
-          NODE_AUTH_TOKEN: ${{secrets.NODE_SECRET_KEY}}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GIT_AUTHOR_NAME: ${{ vars.GIT_AUTHOR_NAME }}
+          GIT_AUTHOR_EMAIL: ${{ vars.GIT_AUTHOR_EMAIL }}
+          GIT_COMMITTER_NAME: ${{ vars.GIT_AUTHOR_NAME }}
+          GIT_COMMITTER_EMAIL: ${{ vars.GIT_AUTHOR_EMAIL }}
+        run: npx semantic-release

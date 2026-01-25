@@ -18,7 +18,7 @@
 	},
     "repository": {
 		"type": "git",
-		"url": "git+https://github.com/merophise/leaflet-semicircle-ts.git"
+		"url": "git+https://github.com/phrolovia/leaflet-semicircle-ts.git"
 	},
     "keywords": [
 		"leaflet",
